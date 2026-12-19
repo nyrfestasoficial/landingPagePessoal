@@ -4334,6 +4334,35 @@
             }
         }
 
+        /* tipografia do empilhado em retrato (320–768px): cada item cresce linearmente com a largura */
+        @media (max-width: 768px) and (orientation: portrait) {
+            .eyebrow {
+                font-size: clamp(15px, calc(15px + (100vw - 320px) * 0.0089), 19px)
+            }
+
+            .copy h1,
+            body[data-overlay="b"] .copy h1 {
+                font-size: clamp(30px, calc(30px + (100vw - 320px) * 0.0223), 40px)
+            }
+
+            .copy .sub {
+                font-size: clamp(17px, calc(17px + (100vw - 320px) * 0.0112), 22px)
+            }
+        }
+
+        @media (min-width: 600px) and (max-width: 768px) and (orientation: portrait) {
+            .steps {
+                font-size: clamp(16px, calc(16px + (100vw - 600px) * 0.0119), 18px)
+            }
+
+            .steps b {
+                width: 26px;
+                height: 26px;
+                font-size: 13px;
+                margin-right: 9px
+            }
+        }
+
         /* 769–980px: tablet largo mantém duas colunas, com cartão e espaçamento menores */
         @media (min-width: 769px) and (max-width: 980px) {
             .hero-grid {
