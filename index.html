@@ -4363,6 +4363,52 @@
             }
         }
 
+        /* ───────── Abertura do menu mais leve em tablet e celular (≤1100px) ─────────
+           O círculo (clip-path) repinta a tela inteira a cada quadro, e em tela de 3x isso pesa.
+           Aqui o fundo entra por opacidade (barata) e os efeitos caros ficam desligados enquanto o menu está aberto. */
+        @media (max-width: 1100px) {
+            .menu-bg {
+                clip-path: none !important;
+                opacity: 0;
+                transition: opacity .35s ease !important;
+                transition-delay: 0s !important
+            }
+
+            .menu.open .menu-bg.b2 {
+                opacity: 1
+            }
+
+            /* o círculo laranja da frente é só a "ponta" da animação do desktop */
+            .menu-bg.b1,
+            .menu.open .menu-bg.b1 {
+                display: none
+            }
+
+            body.menu-open .card,
+            body.menu-open .hdr {
+                -webkit-backdrop-filter: none !important;
+                backdrop-filter: none !important
+            }
+
+            body.menu-open .hero .slide,
+            body.menu-open .hero .shade {
+                animation-play-state: paused !important
+            }
+
+            /* palco do logo sem desfoque de 70px nem sombra projetada */
+            .stage-glow,
+            body[data-manim] .stage-glow {
+                filter: none !important;
+                border-radius: 0 !important;
+                width: 110% !important;
+                background: radial-gradient(closest-side, var(--glow) 0%, transparent 100%) !important
+            }
+
+            .lyr.front {
+                filter: none
+            }
+        }
+
         /* 769–980px: tablet largo mantém duas colunas, com cartão e espaçamento menores */
         @media (min-width: 769px) and (max-width: 980px) {
             .hero-grid {
