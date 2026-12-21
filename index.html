@@ -3987,7 +3987,7 @@
 
             /* leitura sobre a foto: degradê vertical em vez do lateral */
             body[data-overlay="b"] .shade {
-                background: linear-gradient(180deg, rgba(6, 6, 6, calc(.8 * var(--kk))) 0%, rgba(6, 6, 6, calc(.6 * var(--kk))) 40%, rgba(6, 6, 6, calc(.78 * var(--kk))) 100%)
+                background: linear-gradient(180deg, rgba(6, 6, 6, calc(.8 * var(--kk))) 0%, rgba(6, 6, 6, calc(.66 * var(--kk))) 38%, rgba(6, 6, 6, calc(.25 * var(--kk))) 60%, rgba(6, 6, 6, calc(.45 * var(--kk))) 100%)
             }
 
             /* cartão: campos de 16px (o iPhone não dá zoom) e alvos de toque de 48px+ */
@@ -4407,13 +4407,94 @@
                 order: 0
             }
 
+            /* rodapé direto sobre o fundo do hero (sem faixa escura) e sem tapar os links que passam por baixo dele */
+            .menu .menu-foot {
+                background: none;
+                pointer-events: none
+            }
+
+            .menu .menu-foot .mf-right {
+                pointer-events: auto
+            }
+
             .menu-inner {
+                grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
                 padding-top: 28px;
-                padding-bottom: calc(var(--fh, 80px) + 10px)
+                padding-bottom: 20px
+            }
+
+            .ml-note {
+                margin: 2px 0 6px
+            }
+
+            /* a lista usa a altura toda: a área do rodapé à esquerda agora é dela */
+            .menu-link {
+                font-size: clamp(18px, min(calc((100svh - 48px) / 6 - 24px), calc((100vw - 72px) * .0968)), 120px)
+            }
+        }
+
+        /* ───────── Menu aberto em retrato (≤1069px) ─────────
+           Sem o logo do palco; o logo do cabeçalho continua no canto, no mesmo tamanho do hero;
+           os links crescem e se distribuem na altura livre; sem a faixa escura embaixo. */
+        @media (min-width: 769px) and (max-width: 1069px) and (orientation: portrait) {
+            :root {
+                --lh: 115px
+            }
+        }
+
+        @media (max-width: 1069px) and (orientation: portrait) {
+            body.menu-open .hdr-logo {
+                opacity: 1;
+                visibility: visible;
+                transition: none
+            }
+
+            .menu .stage {
+                display: none
+            }
+
+            .menu .menu-foot {
+                background: none;
+                pointer-events: none
+            }
+
+            .menu .menu-foot .wrap>*,
+            .menu .menu-foot a,
+            .menu .menu-foot button {
+                pointer-events: auto
+            }
+
+            .menu-inner {
+                padding-top: calc(var(--lh) + 30px);
+                padding-bottom: calc(var(--fh, 150px) + 12px)
+            }
+
+            .menu-list {
+                flex: 1 1 auto;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between
             }
 
             .menu-link {
-                font-size: clamp(18px, min(calc((100svh - var(--fh, 80px) - 38px) / 6 - 24px), calc((100vw - 72px) * .0895)), 120px)
+                font-size: clamp(24px, min(calc((100vw - 44px) / 6.5), calc((100svh - var(--lh) - 30px - var(--fh, 150px) - 12px) / 6 - 30px)), 130px)
+            }
+        }
+
+        /* escurecimento do menu em retrato: o mesmo empilhamento lateral do desktop (camada do hero + camada do menu), mais reforços em cima e embaixo (rodapé).
+           O escurecimento do hero fica desligado com o menu aberto, para não somar com este. */
+        @media (max-width: 1069px) and (orientation: portrait) {
+            body.menu-open .shade {
+                opacity: 0;
+                transition: opacity .3s ease
+            }
+
+            body[data-mfundo="degrade"] .menu-bg.b2 {
+                background:
+                    linear-gradient(180deg, rgba(9, 9, 9, .42) 0%, rgba(9, 9, 9, 0) 16%),
+                    linear-gradient(0deg, rgba(9, 9, 9, .74) 0%, rgba(9, 9, 9, .5) 18%, rgba(9, 9, 9, 0) 40%),
+                    linear-gradient(90deg, rgba(6, 6, 6, .83) 0%, rgba(6, 6, 6, .61) 34%, rgba(6, 6, 6, .11) 66%, rgba(6, 6, 6, 0) 100%),
+                    linear-gradient(90deg, rgba(9, 9, 9, calc(var(--mscrim) + .12)) 0%, rgba(9, 9, 9, var(--mscrim)) 40%, rgba(9, 9, 9, calc(var(--mscrim) - .34)) 100%)
             }
         }
 
